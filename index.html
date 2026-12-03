@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERDANT RESERVE — Bean-to-Cup Roastery Cinema &amp; Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sb-green: #006241;
+      --sb-accent: #00754A;
+      --house: #1E3932;
+      --house-deep: #142822;
+      --walnut: #171412;
+      --walnut-card: #211C19;
+      --cream: #F2F0EB;
+      --cream-2: #E8E4DC;
+      --mint: #D4E9E2;
+      --brass: #CBA258;
+      --brass-soft: rgba(203, 162, 88, 0.30);
+      --ink: #171715;
+      --muted: #58554F;
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --nav-h: 82px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--walnut); }
+    html.shot-mode { scroll-behavior: auto; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif { font-family: "Fraunces", Georgia, serif; }
+    .mono  { font-family: "JetBrains Mono", monospace; }
+    .tnum  { font-variant-numeric: tabular-nums; }
+
+    /* ===== STICKY STARBUCKS-DISCIPLINED GLOBAL NAV ===== */
+    header.nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      background: rgba(242, 240, 235, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 2px 2px rgba(0,0,0,0.04);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(20px, 4vw, 56px);
+    }
+    .nav-left { display: flex; align-items: center; gap: 32px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--house); }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 50%; background: var(--sb-green);
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 98, 65, 0.22);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-text strong { font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--house); }
+    .brand-text span { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--sb-green); text-transform: uppercase; margin-top: 2px; }
+
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--ink); font-size: 12.5px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 0;
+      border-bottom: 2px solid transparent; transition: color 200ms, border-color 200ms;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--sb-green); border-bottom-color: var(--sb-green); }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 9999px; padding: 10px 20px; font-size: 13.5px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1.5px solid transparent;
+      transition: transform 220ms var(--ease-expo), background 220ms, color 220ms, border-color 220ms;
+      font-family: inherit;
+    }
+    .pill:hover { transform: translateY(-1px); }
+    .pill-outline { background: transparent; color: var(--house); border-color: var(--house); }
+    .pill-outline:hover { background: rgba(30, 57, 50, 0.07); }
+    .pill-green { background: var(--sb-green); color: #FFFFFF; }
+    .pill-green:hover { background: var(--sb-accent); }
+    .pill-brass { background: var(--brass); color: var(--walnut); }
+    .pill-brass:hover { background: #D7B26B; }
+    .pill-light { background: var(--cream); color: var(--house); }
+
+    /* Floating Transparent 3D Coffee Bean */
+    #scroll-bean {
+      position: fixed; left: 0; top: 0; z-index: 45;
+      width: 112px; height: 112px; pointer-events: none;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 22px 26px rgba(23, 20, 18, 0.34));
+    }
+    #scroll-bean img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    /* ===== HERO CINEMA ===== */
+    .hero {
+      position: relative; min-height: 100vh; padding-top: var(--nav-h);
+      display: grid; align-items: center;
+      background: var(--walnut); color: var(--cream); overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: 1; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.03); filter: brightness(0.60) contrast(1.05); }
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(96deg, rgba(23, 20, 18, 0.88) 0%, rgba(30, 57, 50, 0.56) 54%, rgba(23, 20, 18, 0.22) 100%);
+    }
+    .hero-inner {
+      position: relative; z-index: 5;
+      max-width: 1260px; width: 100%; margin: 0 auto;
+      padding: 56px clamp(20px, 4vw, 56px);
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); margin-bottom: 18px;
+    }
+    .kicker::before { content: ""; width: 28px; height: 1.5px; background: var(--brass); }
+    .hero h1 {
+      font-family: "Fraunces", serif; font-size: clamp(44px, 6vw, 80px);
+      font-weight: 600; line-height: 1.03; letter-spacing: -0.02em; max-width: 780px; color: #FFFFFF;
+    }
+    .hero h1 em { font-style: italic; color: var(--brass); font-weight: 400; }
+    .hero-sub { margin-top: 22px; max-width: 560px; font-size: 17.5px; line-height: 1.65; color: rgba(242, 240, 235, 0.86); }
+    .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .hero-metrics {
+      margin-top: 52px; padding-top: 26px; border-top: 1px solid rgba(242, 240, 235, 0.18);
+      display: grid; grid-template-columns: repeat(4, minmax(120px, 190px)); gap: 24px;
+    }
+    .hm strong { display: block; font-family: "Fraunces", serif; font-size: 28px; color: #FFFFFF; font-weight: 600; }
+    .hm span { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass); }
+
+    /* ===== SCROLL-SCRUBBED 4-STAGE BEAN-TO-COFFEE CINEMA ===== */
+    #ch-cinema {
+      position: relative;
+      height: 360vh;
+      background: var(--walnut);
+      color: var(--cream);
+    }
+    .cinema-sticky {
+      position: sticky;
+      top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      display: flex; align-items: center;
+      padding: 28px clamp(20px, 4vw, 56px);
+      overflow: hidden;
+    }
+    .cinema-grid {
+      max-width: 1260px; width: 100%; margin: 0 auto;
+      display: grid; grid-template-columns: 0.92fr 1.18fr; gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+    }
+    .cinema-steps { display: flex; flex-direction: column; gap: 10px; margin: 22px 0 24px; }
+    .c-step {
+      display: flex; align-items: center; gap: 14px;
+      padding: 13px 16px; border-radius: 12px; cursor: pointer;
+      background: rgba(242, 240, 235, 0.04); border: 1px solid rgba(242, 240, 235, 0.10);
+      transition: all 320ms var(--ease-expo); text-align: left; color: inherit; font-family: inherit;
+    }
+    .c-step.active {
+      background: var(--walnut-card); border-color: var(--brass);
+      transform: translateX(6px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .c-step .cs-num {
+      font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700;
+      color: var(--brass); width: 28px; flex-shrink: 0;
+    }
+    .c-step strong { display: block; font-size: 15.5px; color: #FFFFFF; }
+    .c-step span { display: block; font-size: 12.5px; color: rgba(242, 240, 235, 0.68); margin-top: 2px; }
+
+    .cinema-bar-wrap { margin-top: 8px; }
+    .cinema-bar-lbl {
+      display: flex; justify-content: space-between;
+      font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--brass); margin-bottom: 6px;
+    }
+    .cinema-bar-track { height: 5px; background: rgba(242, 240, 235, 0.14); border-radius: 999px; overflow: hidden; }
+    .cinema-bar-fill { height: 100%; width: 25%; background: var(--brass); transition: width 160ms linear; }
+
+    /* Visual Transformation Frame (Cross-dissolving 4 ultra-realistic renders!) */
+    .cinema-stage {
+      position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 540px;
+      border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--brass-soft);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.52);
+      background: #0F0D0C;
+    }
+    .c-frame {
+      position: absolute; inset: 0; opacity: 0; transform: scale(1.07);
+      transition: opacity 620ms var(--ease-expo), transform 900ms var(--ease-expo);
+    }
+    .c-frame.active { opacity: 1; transform: scale(1); }
+    .c-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .c-frame-hud {
+      position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 6;
+      background: rgba(23, 20, 18, 0.86); backdrop-filter: blur(8px);
+      border: 1px solid rgba(203, 162, 88, 0.36); border-radius: 12px;
+      padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .c-frame-hud .hud-stage { font-family: "Fraunces", serif; font-size: 20px; color: #FFFFFF; }
+    .c-frame-hud .hud-spec { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--brass); }
+
+    /* ===== SHARED SECTION STYLES ===== */
+    section.chapter { position: relative; padding: 100px clamp(20px, 4vw, 56px); }
+    .wrap { max-width: 1260px; margin: 0 auto; }
+    .ch-label {
+      font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--sb-green);
+      display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    }
+    .ch-label.brass { color: var(--brass); }
+    .ch-label::before { content: ""; width: 22px; height: 1.5px; background: currentColor; }
+    .ch-title { font-family: "Fraunces", serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -0.015em; margin-bottom: 14px; }
+    .ch-lead { font-size: 16.5px; line-height: 1.65; max-width: 580px; color: var(--muted); }
+    .split-50 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 68px); align-items: center; }
+
+    /* ===== FULL VISUAL RESERVE MENU ===== */
+    #ch-menu { background: var(--cream); }
+    .menu-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; margin-bottom: 34px; }
+    .menu-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .m-filter {
+      background: #FFFFFF; color: var(--house); border: 1.5px solid rgba(30, 57, 50, 0.22);
+      border-radius: 9999px; padding: 9px 18px; font-size: 13px; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: all 200ms;
+    }
+    .m-filter.active { background: var(--house); color: var(--cream); border-color: var(--house); }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .m-card {
+      background: #FFFFFF; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(30, 57, 50, 0.12);
+      box-shadow: 0 10px 26px rgba(30, 57, 50, 0.06);
+      display: flex; flex-direction: column;
+      transition: transform 280ms var(--ease-expo), box-shadow 280ms;
+    }
+    .m-card:hover { transform: translateY(-5px); box-shadow: 0 22px 42px rgba(30, 57, 50, 0.13); }
+    .m-card.hidden { display: none; }
+    .m-img { position: relative; height: 238px; overflow: hidden; background: var(--walnut); }
+    .m-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 550ms var(--ease-expo); }
+    .m-card:hover .m-img img { transform: scale(1.04); }
+    .m-badge {
+      position: absolute; left: 14px; top: 14px;
+      background: rgba(23, 20, 18, 0.82); color: var(--brass);
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px;
+    }
+    .m-body { padding: 20px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+    .m-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .m-top h3 { font-family: "Fraunces", serif; font-size: 21px; color: var(--house); line-height: 1.18; }
+    .m-price { font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 700; color: var(--sb-green); white-space: nowrap; }
+    .m-desc { font-size: 13.5px; color: var(--muted); line-height: 1.52; margin: 10px 0 16px; }
+    .m-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px dashed rgba(30, 57, 50, 0.14); }
+    .m-notes { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--house); text-transform: uppercase; }
+    .add-btn {
+      background: var(--sb-green); color: #FFFFFF; border: none; border-radius: 9999px;
+      padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: background 180ms, transform 180ms;
+    }
+    .add-btn:hover { background: var(--sb-accent); transform: scale(1.03); }
+
+    /* ===== 9-BAR EXTRACTION LAB (HOUSE GREEN #1E3932) ===== */
+    #ch-extract { background: var(--house); color: var(--cream); }
+    #ch-extract .ch-lead { color: rgba(242, 240, 235, 0.80); }
+    .pull-card {
+      position: relative; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(242, 240, 235, 0.18); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.30);
+    }
+    .pull-card img { width: 100%; height: 480px; object-fit: cover; display: block; }
+    .pull-hud {
+      position: absolute; left: 18px; right: 18px; bottom: 18px;
+      background: rgba(20, 40, 34, 0.92); border: 1px solid rgba(203, 162, 88, 0.4);
+      border-radius: 12px; padding: 14px 18px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center;
+    }
+    .pull-hud strong { display: block; font-family: "JetBrains Mono", monospace; font-size: 18px; color: var(--brass); }
+    .pull-hud span { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(242, 240, 235, 0.72); }
+
+    .dial-box {
+      background: var(--house-deep); border: 1px solid rgba(242, 240, 235, 0.14);
+      border-radius: 16px; padding: 26px; margin-top: 24px;
+    }
+    .dial-group { margin-bottom: 18px; }
+    .dial-group label {
+      display: block; font-family: "JetBrains Mono", monospace; font-size: 11px;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); margin-bottom: 10px;
+    }
+    .seg-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .seg-btn {
+      background: rgba(242, 240, 235, 0.08); color: var(--cream);
+      border: 1px solid rgba(242, 240, 235, 0.18); border-radius: 9999px;
+      padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .seg-btn.active { background: var(--brass); color: var(--walnut); border-color: var(--brass); }
+    .extract-result {
+      margin-top: 16px; padding: 16px; border-radius: 12px;
+      background: rgba(0, 98, 65, 0.28); border: 1px solid rgba(212, 233, 226, 0.22);
+      font-size: 14.5px; line-height: 1.55; color: var(--cream);
+    }
+
+    /* ===== COLLECTIBLE RESERVE COFFEE CARDS & SENSORY RADAR ===== */
+    #ch-cards { background: var(--cream); }
+    .cards-layout { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 36px; align-items: center; margin-top: 36px; }
+    .coffee-deck { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .c-card {
+      background: #FFFFFF; border: 1.5px solid rgba(30, 57, 50, 0.14);
+      border-radius: 14px; padding: 22px 18px; cursor: pointer; position: relative; overflow: hidden;
+      transition: transform 260ms var(--ease-expo), border-color 260ms, box-shadow 260ms;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 295px;
+    }
+    .c-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--sb-green); }
+    .c-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(30, 57, 50, 0.12); }
+    .c-card.active { border-color: var(--house); box-shadow: 0 20px 38px rgba(30, 57, 50, 0.16); }
+    .c-card.active::before { background: var(--brass); }
+    .c-lot { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.12em; color: var(--sb-green); text-transform: uppercase; }
+    .c-card h3 { font-family: "Fraunces", serif; font-size: 22px; color: var(--house); margin: 10px 0 8px; line-height: 1.15; }
+    .c-card p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .c-notes { margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(30, 57, 50, 0.16); font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--house); }
+
+    .radar-panel {
+      background: var(--house); color: var(--cream); border-radius: 16px; padding: 26px; text-align: center;
+      box-shadow: 0 22px 44px rgba(30, 57, 50, 0.18);
+    }
+    .radar-panel h4 { font-family: "Fraunces", serif; font-size: 23px; margin-bottom: 4px; }
+    .radar-panel .r-sub { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--brass); letter-spacing: 0.1em; text-transform: uppercase; }
+    .radar-svg { width: 100%; max-width: 280px; height: 236px; margin: 14px auto 4px; display: block; }
+    #radar-poly { fill: rgba(203, 162, 88, 0.30); stroke: var(--brass); stroke-width: 2.2; transition: all 420ms var(--ease-expo); }
+
+    /* ===== MEET THE CREATORS / TEAM SECTION ===== */
+    #ch-team { background: var(--walnut); color: var(--cream); }
+    #ch-team .ch-lead { color: rgba(242, 240, 235, 0.76); }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+    .team-card {
+      background: var(--walnut-card); border: 1px solid rgba(203, 162, 88, 0.24);
+      border-radius: 14px; padding: 22px 20px;
+      display: flex; align-items: center; gap: 16px;
+      transition: transform 240ms var(--ease-expo), border-color 240ms;
+    }
+    .team-card:hover { transform: translateY(-4px); border-color: var(--brass); }
+    .team-monogram {
+      width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0;
+      background: var(--house); border: 1.5px solid var(--brass);
+      display: grid; place-items: center;
+      font-family: "Fraunces", serif; font-size: 18px; font-weight: 700; color: var(--brass);
+    }
+    .team-card h3 { font-family: "Fraunces", serif; font-size: 20px; color: #FFFFFF; line-height: 1.2; }
+    .team-card span {
+      display: block; font-family: "JetBrains Mono", monospace; font-size: 10.5px;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass); margin-top: 4px;
+    }
+    .team-card p { font-size: 13px; color: rgba(242, 240, 235, 0.72); margin-top: 5px; line-height: 1.4; }
+
+    /* ===== RESERVE TABLE & CONTACT DETAILS ===== */
+    #ch-reserve { background: var(--mint); padding: 96px clamp(20px, 4vw, 56px); }
+    .reserve-crate {
+      max-width: 1260px; margin: 0 auto; background: var(--house); color: var(--cream);
+      border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr;
+      box-shadow: 0 28px 64px rgba(30, 57, 50, 0.22);
+    }
+    .res-left { padding: clamp(32px, 4vw, 52px); display: flex; flex-direction: column; justify-content: space-between; }
+    .contact-grid {
+      margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(242, 240, 235, 0.16);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    }
+    .c-box span { display: block; font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.1em; color: var(--brass); text-transform: uppercase; margin-bottom: 4px; }
+    .c-box a, .c-box p { color: #FFFFFF; font-size: 14.5px; font-weight: 600; text-decoration: none; line-height: 1.45; }
+    .c-box a:hover { color: var(--brass); }
+
+    .res-right { background: var(--cream); color: var(--ink); padding: clamp(32px, 4vw, 52px); }
+    .res-field { margin-bottom: 18px; }
+    .res-field label {
+      display: block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--sb-green); margin-bottom: 8px;
+    }
+    .res-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .r-pill {
+      background: #FFFFFF; color: var(--house); border: 1.5px solid rgba(30, 57, 50, 0.2);
+      border-radius: 9999px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .r-pill.active { background: var(--sb-green); color: #FFFFFF; border-color: var(--sb-green); }
+    .res-pass {
+      display: none; margin-top: 18px; padding: 16px 18px; border-radius: 12px;
+      background: var(--mint); border: 1.5px solid var(--sb-green); color: var(--house); font-size: 14px; line-height: 1.5;
+    }
+    .res-pass.show { display: block; }
+
+    /* ===== INTERACTIVE TASTING TRAY DRAWER ===== */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(23, 20, 18, 0.56); z-index: 200;
+      opacity: 0; pointer-events: none; transition: opacity 260ms ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .tray-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 92vw);
+      background: var(--cream); z-index: 210; padding: 28px 24px;
+      transform: translateX(102%); transition: transform 340ms var(--ease-expo);
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: -20px 0 50px rgba(0,0,0,0.28);
+    }
+    .tray-drawer.open { transform: translateX(0); }
+    .tray-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid rgba(30, 57, 50, 0.15); }
+    .tray-head h3 { font-family: "Fraunces", serif; font-size: 24px; color: var(--house); }
+    .tray-close { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--house); padding: 4px 8px; }
+    .tray-items { flex: 1; overflow-y: auto; padding: 18px 0; display: flex; flex-direction: column; gap: 12px; }
+    .tray-row {
+      background: #FFFFFF; border: 1px solid rgba(30, 57, 50, 0.12); border-radius: 12px;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .tray-row strong { font-size: 14px; color: var(--house); display: block; }
+    .tray-row span { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--sb-green); }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .qty-ctrl button {
+      width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(30, 57, 50, 0.25);
+      background: var(--cream); color: var(--house); font-weight: 700; cursor: pointer;
+    }
+    .tray-foot { padding-top: 16px; border-top: 1px solid rgba(30, 57, 50, 0.15); }
+    .tray-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; color: var(--house); margin-bottom: 12px; }
+    .tray-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .tray-inputs input {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1.5px solid rgba(30, 57, 50, 0.20); background: #FFFFFF;
+      font-family: inherit; font-size: 13px; color: var(--ink); outline: none;
+    }
+    .tray-inputs input:focus { border-color: var(--sb-green); }
+
+    /* ===== DEMO QR CHECKOUT MODAL & ORDER PLACED OVERLAY ===== */
+    .qr-modal {
+      position: fixed; inset: 0; z-index: 260;
+      background: rgba(15, 22, 19, 0.78); backdrop-filter: blur(8px);
+      display: none; place-items: center; padding: 20px;
+    }
+    .qr-modal.open { display: grid; }
+    .qr-card {
+      width: min(440px, 94vw); background: var(--cream); color: var(--ink);
+      border-radius: 20px; padding: 28px 26px; text-align: center;
+      border: 1.5px solid var(--brass);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45); position: relative;
+    }
+    .qr-badge {
+      display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      background: var(--mint); color: var(--house); padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .qr-card h3 { font-family: "Fraunces", serif; font-size: 26px; color: var(--house); margin-bottom: 6px; }
+    .qr-card p.qr-sub { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
+    .qr-box {
+      background: #FFFFFF; border: 2px solid var(--house); border-radius: 16px;
+      padding: 16px; display: inline-block; margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(30, 57, 50, 0.12);
+    }
+    .qr-box img { width: 210px; height: 210px; display: block; }
+    .qr-meta {
+      font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--house);
+      background: var(--cream-2); padding: 10px 14px; border-radius: 10px; margin-bottom: 16px;
+    }
+    .order-done-icon {
+      width: 68px; height: 68px; border-radius: 50%; background: var(--sb-green); color: #FFFFFF;
+      display: grid; place-items: center; font-size: 32px; font-weight: 700; margin: 0 auto 14px;
+      box-shadow: 0 14px 32px rgba(0, 98, 65, 0.34);
+    }
+
+    /* ===== FLOATING AI BARISTA CHATBOT ("ROAST") ===== */
+    .chat-fab {
+      position: fixed; right: 24px; bottom: 24px; z-index: 180;
+      background: var(--house); color: var(--cream); border: 1.5px solid var(--brass);
+      border-radius: 9999px; padding: 12px 18px; font-family: inherit; font-size: 13.5px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+      box-shadow: 0 16px 36px rgba(23, 20, 18, 0.34);
+      transition: transform 220ms var(--ease-expo), background 220ms;
+    }
+    .chat-fab:hover { transform: translateY(-2px); background: var(--sb-green); }
+    .chat-fab i { width: 8px; height: 8px; border-radius: 50%; background: #8CE0AC; display: inline-block; }
+
+    .chat-win {
+      position: fixed; right: 24px; bottom: 84px; z-index: 185;
+      width: min(370px, 92vw); height: 470px;
+      background: var(--cream); border: 1.5px solid rgba(30, 57, 50, 0.22);
+      border-radius: 18px; overflow: hidden;
+      box-shadow: 0 28px 64px rgba(23, 20, 18, 0.34);
+      display: none; flex-direction: column;
+    }
+    .chat-win.open { display: flex; }
+    .chat-head {
+      background: var(--house); color: var(--cream); padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid var(--brass);
+    }
+    .chat-head strong { display: block; font-family: "Fraunces", serif; font-size: 17px; }
+    .chat-head span { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--brass); letter-spacing: 0.1em; text-transform: uppercase; }
+    .chat-body {
+      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .msg {
+      max-width: 86%; padding: 10px 13px; border-radius: 13px; font-size: 13px; line-height: 1.48;
+    }
+    .msg.bot { background: #FFFFFF; color: var(--ink); align-self: flex-start; border: 1px solid rgba(30, 57, 50, 0.12); }
+    .msg.user { background: var(--sb-green); color: #FFFFFF; align-self: flex-end; }
+    .chat-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+    .chat-chip {
+      background: var(--mint); color: var(--house); border: 1px solid rgba(30, 57, 50, 0.16);
+      border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .chat-input-row {
+      display: flex; gap: 8px; padding: 10px 12px; background: #FFFFFF;
+      border-top: 1px solid rgba(30, 57, 50, 0.12);
+    }
+    .chat-input-row input {
+      flex: 1; border: 1px solid rgba(30, 57, 50, 0.22); border-radius: 999px;
+      padding: 8px 13px; font-family: inherit; font-size: 13px; outline: none;
+    }
+    .chat-input-row button {
+      background: var(--sb-green); color: #FFFFFF; border: none; border-radius: 999px;
+      padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+
+    footer {
+      background: var(--walnut); color: rgba(242, 240, 235, 0.72);
+      padding: 44px clamp(20px, 4vw, 56px);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;
+      font-size: 13.5px; border-top: 1px solid rgba(203, 162, 88, 0.22);
+    }
+    footer strong { color: var(--cream); letter-spacing: 0.1em; text-transform: uppercase; }
+    footer a { color: var(--brass); text-decoration: none; font-family: "JetBrains Mono", monospace; }
+
+    @media (max-width: 960px) {
+      .nav-links, #scroll-bean { display: none; }
+      #ch-cinema { height: auto; }
+      .cinema-sticky { position: relative; top: 0; height: auto; padding: 64px 20px; }
+      .cinema-grid, .split-50, .cards-layout, .reserve-crate, .menu-grid, .coffee-deck, .contact-grid, .team-grid { grid-template-columns: 1fr; }
+      .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- STICKY GLOBAL HEADER -->
+  <header class="nav">
+    <div class="nav-left">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.5 9.2L22 9.5L16 14L18.2 21.5L12 17L5.8 21.5L8 14L2 9.5L9.5 9.2L12 2Z" stroke="#F2F0EB" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="2.2" fill="#CBA258"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Verdant Reserve</strong>
+          <span>Roastery Cinema</span>
+        </span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#ch-cinema">Bean-to-Cup</a></li>
+        <li><a href="#ch-menu">Reserve Menu</a></li>
+        <li><a href="#ch-extract">9-Bar Lab</a></li>
+        <li><a href="#ch-cards">Coffee Cards</a></li>
+        <li><a href="#ch-team">Our Team</a></li>
+        <li><a href="#ch-reserve">Contact</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <button id="open-tray" class="pill pill-outline">Tray (<span id="tray-count" class="tnum">0</span>)</button>
+      <a href="#ch-reserve" class="pill pill-green">Book a Table</a>
+    </div>
+  </header>
+
+  <!-- FLOATING TRANSPARENT 3D ROASTED BEAN -->
+  <div id="scroll-bean" aria-hidden="true">
+    <img src="assets/bean-cutout.png" alt="" />
+  </div>
+
+  <!-- HERO: OPENING CINEMA -->
+  <section id="top" class="hero">
+    <div class="hero-bg"><img src="assets/hero-roastery.jpg" alt="Verdant Reserve Roastery Interior" /></div>
+    <div class="hero-scrim"></div>
+    <div class="hero-inner">
+      <div class="kicker">Bean-to-Cup Scrollytelling Cinema</div>
+      <h1>Watch Roasted Beans Build Into a <em>9-Bar</em> Craft Coffee.</h1>
+      <p class="hero-sub">
+        Scroll down to experience every stage of our Reserve Roastery — from copper-drum roasted Arabica and precision brass-basket grinding to velvety 9-bar extraction, our full visual café menu, and direct table reservations.
+      </p>
+      <div class="hero-actions">
+        <a href="#ch-cinema" class="pill pill-brass">Start Bean-to-Cup Scroll ↓</a>
+        <a href="#ch-menu" class="pill pill-light">Explore Visual Menu</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="hm"><strong class="tnum">212°C</strong><span>Copper Drum Roast</span></div>
+        <div class="hm"><strong class="tnum">250 µm</strong><span>Precision Grind</span></div>
+        <div class="hm"><strong class="tnum">9.0 BAR</strong><span>28s Velvet Pull</span></div>
+        <div class="hm"><strong class="tnum">6 ITEMS</strong><span>Reserve Bar Menu</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY SCROLL-SCRUBBED 4-STAGE BEAN-TO-COFFEE CINEMA -->
+  <section id="ch-cinema">
+    <div class="cinema-sticky">
+      <div class="cinema-grid">
+        <div>
+          <div class="ch-label brass">Scroll Cinema · Bean to Cup</div>
+          <h2 class="ch-title" style="color:#FFFFFF;">Scroll to brew your Reserve cup.</h2>
+          <p class="ch-lead" style="color:rgba(242,240,235,0.74);">
+            Every scroll step advances our physical craft sequence — or click any stage below to inspect it directly.
+          </p>
+
+          <div class="cinema-steps" id="cinema-steps">
+            <button class="c-step active" data-stage="0">
+              <span class="cs-num">01</span>
+              <div><strong>Copper-Drum Roasted Beans</strong><span>212°C small-batch Arabica tumbling in brushed copper</span></div>
+            </button>
+            <button class="c-step" data-stage="1">
+              <span class="cs-num">02</span>
+              <div><strong>Precision Grind &amp; Brass Tamp</strong><span>18.0g freshly milled espresso leveled at 250 µm</span></div>
+            </button>
+            <button class="c-step" data-stage="2">
+              <span class="cs-num">03</span>
+              <div><strong>9-Bar Velvet Extraction</strong><span>28-second syrupy tiger-striped pull at 93°C</span></div>
+            </button>
+            <button class="c-step" data-stage="3">
+              <span class="cs-num">04</span>
+              <div><strong>Finished Reserve Craft Cup</strong><span>Steaming microfoam rosetta poured to order</span></div>
+            </button>
+          </div>
+
+          <div class="cinema-bar-wrap">
+            <div class="cinema-bar-lbl">
+              <span id="c-bar-text">STAGE 01 OF 04 · COPPER ROAST</span>
+              <span id="c-bar-pct" class="tnum">25%</span>
+            </div>
+            <div class="cinema-bar-track"><div id="c-bar-fill" class="cinema-bar-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="cinema-stage">
+          <div class="c-frame active" data-frame="0"><img src="assets/roasting-drum.jpg" alt="Roasted Arabica Beans in Copper Drum" /></div>
+          <div class="c-frame" data-frame="1"><img src="assets/stage-grind.jpg" alt="Freshly Ground Espresso in Brass Portafilter" /></div>
+          <div class="c-frame" data-frame="2"><img src="assets/espresso-pull.jpg" alt="9-Bar Bottomless Portafilter Espresso Extraction" /></div>
+          <div class="c-frame" data-frame="3"><img src="assets/menu-latte.jpg" alt="Finished Reserve Velvet Flat White" /></div>
+          <div class="c-frame-hud">
+            <div class="hud-stage" id="hud-stage">01 · Copper-Drum Roasted Beans</div>
+            <div class="hud-spec tnum" id="hud-spec">212°C · 11:20 ROAST</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL VISUAL RESERVE MENU -->
+  <section id="ch-menu" class="chapter">
+    <div class="wrap">
+      <div class="menu-head">
+        <div>
+          <div class="ch-label">The Reserve Menu</div>
+          <h2 class="ch-title">Crafted to order at the Roastery Bar.</h2>
+          <p class="ch-lead">Every beverage and bakery pairing is prepared fresh beside our copper casks. Tap any item to add it to your Tasting Tray.</p>
+        </div>
+        <div class="menu-filters">
+          <button class="m-filter active" data-cat="all">All Items (6)</button>
+          <button class="m-filter" data-cat="espresso">Signature Espresso</button>
+          <button class="m-filter" data-cat="cold">Cold Reserve</button>
+          <button class="m-filter" data-cat="bakery">Artisanal Bakery</button>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <article class="m-card" data-cat="espresso">
+          <div class="m-img">
+            <img src="assets/menu-latte.jpg" alt="Reserve Velvet Flat White" />
+            <span class="m-badge">House Signature</span>
+          </div>
+          <div class="m-body">
+            <div>
+              <div class="m-top"><h3>Reserve Velvet Flat White</h3><span class="m-price tnum">₹340</span></div>
+              <p class="m-desc">Double ristretto of Ethiopia Yirgacheffe folded with steamed microfoam in a fluted warm glass.</p>
+            </div>
+            <div class="m-foot">
+              <span class="m-notes">Velvet · Honey · Citrus</span>
+              <button class="add-btn" data-name="Reserve Velvet Flat White" data-price="340">+ Add to Tray</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="m-card" data-cat="espresso">
+          <div class="m-img">
+            <img src="assets/espresso-pull.jpg" alt="9-Bar Single-Origin Espresso" />
+            <span class="m-badge">9-Bar Pull</span>
+          </div>
+          <div class="m-body">
+            <div>
+              <div class="m-top"><h3>9-Bar Single-Origin Espresso</h3><span class="m-price tnum">₹260</span></div>
+              <p class="m-desc">Pure 36g syrupy extraction pulled at 9.0 bar and 93°C through a bottomless brass portafilter.</p>
+            </div>
+            <div class="m-foot">
+              <span class="m-notes">Dark Cacao · Caramel</span>
+              <button class="add-btn" data-name="9-Bar Single-Origin Espresso" data-price="260">+ Add to Tray</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="m-card" data-cat="cold">
+          <div class="m-img">
+            <img src="assets/menu-coldbrew.jpg" alt="Cascading Nitro Cold Brew" />
+            <span class="m-badge">Cold Reserve</span>
+          </div>
+          <div class="m-body">
+            <div>
+              <div class="m-top"><h3>Cascading Nitro Cold Brew</h3><span class="m-price tnum">₹380</span></div>
+              <p class="m-desc">Slow-steeped 20-hour Colombia Huila cold brew infused with chilled nitrogen for a creamy golden cascade.</p>
+            </div>
+            <div class="m-foot">
+              <span class="m-notes">Panela · Silky Foam</span>
+              <button class="add-btn" data-name="Cascading Nitro Cold Brew" data-price="380">+ Add to Tray</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="m-card" data-cat="cold">
+          <div class="m-img">
+            <img src="assets/menu-matcha.jpg" alt="Iced Ceremonial Matcha Fusion" />
+            <span class="m-badge">Seasonal Drop</span>
+          </div>
+          <div class="m-body">
+            <div>
+              <div class="m-top"><h3>Iced Matcha Espresso Fusion</h3><span class="m-price tnum">₹410</span></div>
+              <p class="m-desc">Three clean layers of Uji ceremonial emerald matcha, chilled barista oat milk, and a warm Reserve espresso float.</p>
+            </div>
+            <div class="m-foot">
+              <span class="m-notes">Uji Matcha · Oat · Roast</span>
+              <button class="add-btn" data-name="Iced Matcha Espresso Fusion" data-price="410">+ Add to Tray</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="m-card" data-cat="bakery">
+          <div class="m-img">
+            <img src="assets/menu-croissant.jpg" alt="Pistachio Cardamom Croissant" />
+            <span class="m-badge">Baked Hourly</span>
+          </div>
+          <div class="m-body">
+            <div>
+              <div class="m-top"><h3>Pistachio Cardamom Croissant</h3><span class="m-price tnum">₹290</span></div>
+              <p class="m-desc">27-layer cultured butter viennoiserie glazed with wildflower honey and crushed emerald pistachios.</p>
+            </div>
+            <div class="m-foot">
+              <span class="m-notes">Flaky · Pistachio · Spice</span>
+              <button class="add-btn" data-name="Pistachio Cardamom Croissant" data-price="290">+ Add to Tray</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="m-card" data-cat="bakery">
+          <div class="m-img">
+            <img src="assets/menu-tiramisu.jpg" alt="Reserve Espresso Tiramisu" />
+            <span class="m-badge">Chef Pairing</span>
+          </div>
+          <div class="m-body">
+            <div>
+              <div class="m-top"><h3>Reserve Espresso Tiramisu</h3><span class="m-price tnum">₹360</span></div>
+              <p class="m-desc">Savoiardi soaked in fresh 9-bar Sumatra espresso, layered with whipped mascarpone and dark Dutch cocoa.</p>
+            </div>
+            <div class="m-foot">
+              <span class="m-notes">Mascarpone · Dutch Cocoa</span>
+              <button class="add-btn" data-name="Reserve Espresso Tiramisu" data-price="360">+ Add to Tray</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE 9-BAR EXTRACTION LAB -->
+  <section id="ch-extract" class="chapter">
+    <div class="wrap split-50">
+      <div>
+        <div class="ch-label brass">Interactive Lab · 9-Bar Physics</div>
+        <h2 class="ch-title" style="color:#FFFFFF;">Dial in your exact espresso pull.</h2>
+        <p class="ch-lead">Test how grind micron size and brew ratio transform bar pressure, extraction time, and dissolved flavor intensity.</p>
+        <div class="dial-box">
+          <div class="dial-group">
+            <label>Grind Calibration</label>
+            <div class="seg-row" data-group="grind">
+              <button class="seg-btn" data-val="fine">Ultra-Fine (210 µm)</button>
+              <button class="seg-btn active" data-val="calibrated">Calibrated (250 µm)</button>
+              <button class="seg-btn" data-val="coarse">Coarse-Bar (310 µm)</button>
+            </div>
+          </div>
+          <div class="dial-group">
+            <label>Brew Ratio (18g Dose)</label>
+            <div class="seg-row" data-group="ratio">
+              <button class="seg-btn" data-val="ristretto">1 : 1.5 Ristretto</button>
+              <button class="seg-btn active" data-val="espresso">1 : 2.0 Reserve Espresso</button>
+              <button class="seg-btn" data-val="lungo">1 : 2.8 Lungo</button>
+            </div>
+          </div>
+          <div class="extract-result" id="extract-note">
+            <strong>Sweet-Spot Calibration:</strong> 9.0 bar steady extraction yields syrupy dark-cocoa body, velvety micro-crema, and clean candied-orange finish with zero bitterness.
+          </div>
+        </div>
+      </div>
+
+      <div class="pull-card">
+        <img src="assets/espresso-pull.jpg" alt="Bottomless Brass Portafilter Espresso Extraction" />
+        <div class="pull-hud tnum">
+          <div><strong id="ex-bar">9.0 BAR</strong><span>Pressure</span></div>
+          <div><strong id="ex-sec">28s</strong><span>Pull Time</span></div>
+          <div><strong id="ex-yield">36g</strong><span>Yield</span></div>
+          <div><strong id="ex-tds">9.4%</strong><span>TDS</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTIBLE RESERVE COFFEE CARDS & SENSORY RADAR -->
+  <section id="ch-cards" class="chapter">
+    <div class="wrap">
+      <div class="ch-label">Collectible Micro-Lot Coffee Cards</div>
+      <h2 class="ch-title">Tap a Reserve Lot to morph its sensory wheel.</h2>
+      <div class="cards-layout">
+        <div class="coffee-deck">
+          <article class="c-card active" data-card="yirgacheffe">
+            <div>
+              <div class="c-lot">LOT 01 · WASHED · 2,100M</div>
+              <h3>Ethiopia Yirgacheffe</h3>
+              <p>Silky tea-like clarity lifted by white jasmine blossom, Meyer lemon zest, and raw wildflower honey.</p>
+            </div>
+            <div class="c-notes">NOTES: JASMINE · BERGAMOT · HONEY</div>
+          </article>
+          <article class="c-card" data-card="huila">
+            <div>
+              <div class="c-lot">LOT 02 · HONEY · 1,850M</div>
+              <h3>Colombia Huila Reserve</h3>
+              <p>Balanced mountain sweetness layered with caramelized panela, blood orange, and toasted hazelnut.</p>
+            </div>
+            <div class="c-notes">NOTES: PANELA · BLOOD ORANGE · HAZELNUT</div>
+          </article>
+          <article class="c-card" data-card="kerinci">
+            <div>
+              <div class="c-lot">LOT 03 · WET-HULLED · 1,650M</div>
+              <h3>Sumatra Kerinci Peak</h3>
+              <p>Full-bodied volcanic depth with bittersweet dark cacao, sweet cardamom spice, and cedarwood finish.</p>
+            </div>
+            <div class="c-notes">NOTES: DARK CACAO · SPICE · CEDAR</div>
+          </article>
+        </div>
+
+        <div class="radar-panel">
+          <div class="r-sub" id="rad-lot">LOT 01 · SENSORY PROFILE</div>
+          <h4 id="rad-name">Ethiopia Yirgacheffe</h4>
+          <svg class="radar-svg" viewBox="0 0 260 230" aria-label="5-Axis Sensory Radar">
+            <g stroke="rgba(242,240,235,0.18)" fill="none">
+              <polygon points="130,30 215,92 183,192 77,192 45,92" />
+              <polygon points="130,58 189,101 167,171 93,171 71,101" />
+              <polygon points="130,86 164,110 151,150 109,150 96,110" />
+            </g>
+            <polygon id="radar-poly" points="130,38 206,95 162,163 92,171 58,96" />
+            <g fill="#E8E4DC" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">
+              <text x="130" y="18">ACIDITY</text>
+              <text x="233" y="96">FLORAL</text>
+              <text x="196" y="212">BODY</text>
+              <text x="64" y="212">COCOA</text>
+              <text x="27" y="96">SWEET</text>
+            </g>
+          </svg>
+          <p class="mono" style="font-size:11.5px; color:rgba(242,240,235,0.75);" id="rad-brew">RECOMMENDED: CHEMEX &amp; 9-BAR ESPRESSO</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEET THE TEAM BEHIND VERDANT RESERVE -->
+  <section id="ch-team" class="chapter">
+    <div class="wrap">
+      <div class="ch-label brass">The Collective · Behind the Roastery</div>
+      <h2 class="ch-title" style="color:#FFFFFF;">Crafted by our founding team.</h2>
+      <p class="ch-lead">Six builders uniting specialty coffee storytelling, interactive physics, visual craft, and AI barista tooling into Verdant Reserve.</p>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-monogram">MS</div>
+          <div>
+            <h3>Mani Shankar</h3>
+            <span>Project Lead &amp; Roastery Experience</span>
+            <p>Concept direction, customer journey, and Reserve bar order integration.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-monogram">TU</div>
+          <div>
+            <h3>Tushar</h3>
+            <span>9-Bar Lab &amp; Motion Engineering</span>
+            <p>Scroll-driven Bean-to-Cup cinema and live espresso extraction telemetry.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-monogram">AV</div>
+          <div>
+            <h3>Aviral</h3>
+            <span>Menu Systems &amp; QR Checkout</span>
+            <p>Reserve menu filtering, Tasting Tray cart, and instant scannable QR orders.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-monogram">AM</div>
+          <div>
+            <h3>Akshara Maheshwari</h3>
+            <span>Brand Identity &amp; Visual Craft</span>
+            <p>House Green &amp; brass editorial palette, typography, and studio art direction.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-monogram">RI</div>
+          <div>
+            <h3>Ridhima</h3>
+            <span>Sensory Cards &amp; AI Barista UX</span>
+            <p>Collectible micro-lot Coffee Cards, flavor radar, and ROAST AI companion.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-monogram">SO</div>
+          <div>
+            <h3>Soumesh</h3>
+            <span>QA, Performance &amp; Launch</span>
+            <p>Responsive layout verification, smooth 60 FPS scroll tuning, and deployment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVE TABLE & CONTACT NUMBERS -->
+  <section id="ch-reserve">
+    <div class="reserve-crate">
+      <div class="res-left">
+        <div>
+          <div class="ch-label brass">Visit &amp; Contact · The Third Place</div>
+          <h2 class="ch-title" style="color:#FFFFFF;">Reserve your tasting table or call our Roastery Bar.</h2>
+          <p class="ch-lead" style="color:rgba(242,240,235,0.82);">
+            Book a guided espresso flight beside our copper casks, or reach our baristas directly for private tastings and fresh whole-bean orders.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="c-box">
+            <span>Roastery Concierge</span>
+            <a href="tel:+919876543210">+91 98765 43210</a>
+          </div>
+          <div class="c-box">
+            <span>Tasting Bar Desk</span>
+            <a href="tel:+911140892210">+91 11 4089 2210</a>
+          </div>
+          <div class="c-box">
+            <span>Email &amp; Orders</span>
+            <a href="mailto:Kgrm.shankar69@gmail.com">Kgrm.shankar69@gmail.com</a>
+          </div>
+          <div class="c-box">
+            <span>Daily Hours &amp; Location</span>
+            <p>07:00 AM – 10:30 PM<br/>42 Roastery Lane, Reserve Quarter</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="res-right">
+        <div class="res-field">
+          <label>01 · Choose Your Seat Zone</label>
+          <div class="res-pills" data-res="zone">
+            <button class="r-pill active">Copper Cask Bar</button>
+            <button class="r-pill">Sunlit Window Counter</button>
+            <button class="r-pill">Quiet Tasting Booth</button>
+          </div>
+        </div>
+        <div class="res-field">
+          <label>02 · Choose Tasting Flight</label>
+          <div class="res-pills" data-res="flight">
+            <button class="r-pill active">3-Origin Espresso Flight</button>
+            <button class="r-pill">Siphon &amp; Chemex Ritual</button>
+            <button class="r-pill">Nitro Cold Brew Pairing</button>
+          </div>
+        </div>
+        <div class="res-field">
+          <label>03 · Preferred Time</label>
+          <div class="res-pills" data-res="time">
+            <button class="r-pill">09:30 AM</button>
+            <button class="r-pill active">04:00 PM</button>
+            <button class="r-pill">07:15 PM</button>
+          </div>
+        </div>
+        <button id="confirm-res" class="pill pill-green" style="width:100%; padding:14px 20px; margin-top:6px;">
+          Confirm Reserve Tasting Pass →
+        </button>
+        <div id="res-pass" class="res-pass"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>Verdant Reserve Roastery</strong> · Built by Mani Shankar, Tushar, Aviral, Akshara Maheshwari, Ridhima &amp; Soumesh</div>
+    <div>Orders: <a href="mailto:Kgrm.shankar69@gmail.com">Kgrm.shankar69@gmail.com</a> · Concierge: <a href="tel:+919876543210">+91 98765 43210</a></div>
+  </footer>
+
+  <!-- INTERACTIVE TASTING TRAY DRAWER -->
+  <div id="drawer-bg" class="drawer-backdrop"></div>
+  <aside id="tray-drawer" class="tray-drawer" aria-label="Tasting Tray">
+    <div>
+      <div class="tray-head">
+        <h3>Your Tasting Tray</h3>
+        <button id="close-tray" class="tray-close" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div id="tray-items" class="tray-items">
+      <p style="color:var(--muted); font-size:14px;">Your tray is empty. Add any Reserve beverage or pastry from the menu.</p>
+    </div>
+    <div class="tray-foot">
+      <div class="tray-total"><span>Total</span><span id="tray-total" class="mono tnum">₹0</span></div>
+      <div class="tray-inputs">
+        <input id="cust-name" type="text" placeholder="Your Name" aria-label="Your Name" />
+        <input id="cust-phone" type="tel" placeholder="Phone Number" aria-label="Phone Number" />
+      </div>
+      <button id="place-order" class="pill pill-green" style="width:100%; padding:13px;">Proceed to QR Checkout →</button>
+      <p id="order-msg" style="margin-top:10px; font-size:12.5px; color:var(--sb-green); font-weight:600; line-height:1.45;"></p>
+    </div>
+  </aside>
+
+  <!-- DEMO QR CHECKOUT & INSTANT "ORDER PLACED" MODAL -->
+  <div id="qr-modal" class="qr-modal" role="dialog" aria-modal="true" aria-label="Demo QR Checkout">
+    <div class="qr-card" id="qr-stage-scan">
+      <button id="qr-close" class="tray-close" style="position:absolute; right:14px; top:12px;" aria-label="Close">✕</button>
+      <span class="qr-badge">DEMO ORDER QR · NO REAL CHARGE</span>
+      <h3>Scan to Place Order</h3>
+      <p class="qr-sub">Point your phone camera at this QR code to open the instant <strong>Order Placed</strong> confirmation — or tap below to confirm on screen.</p>
+      <div class="qr-box">
+        <img id="qr-img" src="" alt="Scan QR Code to Place Order" />
+      </div>
+      <div class="qr-meta" id="qr-summary">ORDER #VR-0000 · ₹0</div>
+      <button id="qr-confirm-btn" class="pill pill-green" style="width:100%; padding:13px;">I Scanned It — Mark Order Placed ✓</button>
+    </div>
+
+    <div class="qr-card" id="qr-stage-done" style="display:none;">
+      <button id="qr-done-close" class="tray-close" style="position:absolute; right:14px; top:12px;" aria-label="Close">✕</button>
+      <div class="order-done-icon">✓</div>
+      <span class="qr-badge">VERDANT RESERVE · CONFIRMED</span>
+      <h3>Order Placed!</h3>
+      <p class="qr-sub" id="done-sub">Your freshly roasted Reserve order is queued at the Copper Cask Bar and dispatched to <strong>Kgrm.shankar69@gmail.com</strong>.</p>
+      <div class="qr-meta" id="done-meta">ORDER #VR-0000 · READY IN ~6 MINS</div>
+      <button id="qr-done-ok" class="pill pill-green" style="width:100%; padding:13px;">Back to Roastery</button>
+    </div>
+  </div>
+
+  <!-- FLOATING AI BARISTA CHATBOT ("ROAST") -->
+  <button id="chat-fab" class="chat-fab" aria-label="Open AI Barista Chat">
+    <i></i> Ask ROAST · AI Barista
+  </button>
+  <div id="chat-win" class="chat-win" aria-label="ROAST AI Barista Companion">
+    <div class="chat-head">
+      <div>
+        <strong>ROAST · AI Barista</strong>
+        <span>Verdant Reserve Verified Companion</span>
+      </div>
+      <button id="chat-close" class="tray-close" style="color:var(--cream);" aria-label="Close Chat">✕</button>
+    </div>
+    <div id="chat-body" class="chat-body">
+      <div class="msg bot">Welcome to <strong>Verdant Reserve</strong>! I'm <strong>ROAST</strong>, your AI barista. Ask me for drink recommendations, caffeine levels, pastries, or how to place a QR order.</div>
+    </div>
+    <div class="chat-chips">
+      <button class="chat-chip" data-q="Best strong coffee?">Best strong coffee?</button>
+      <button class="chat-chip" data-q="Cold drink recommendation">Cold drinks</button>
+      <button class="chat-chip" data-q="Best pastry pairing">Pastry pairing</button>
+      <button class="chat-chip" data-q="Contact & hours">Contact &amp; hours</button>
+    </div>
+    <div class="chat-input-row">
+      <input id="chat-input" type="text" placeholder="Ask about coffee, menu, or orders..." />
+      <button id="chat-send">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const isShot = new URLSearchParams(location.search).get("shot") === "1";
+    if (isShot) {
+      document.documentElement.classList.add("shot-mode");
+      if (location.hash) {
+        const el = document.querySelector(location.hash);
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: "instant" }), 50);
+      }
+    }
+
+    // 1. Floating 3D Coffee Bean + Sticky 4-Stage Bean-to-Coffee Scroll Cinema
+    const bean = document.getElementById("scroll-bean");
+    const cinemaSec = document.getElementById("ch-cinema");
+    const cFrames = Array.from(document.querySelectorAll(".c-frame"));
+    const cSteps = Array.from(document.querySelectorAll(".c-step"));
+    const STAGE_META = [
+      { title: "01 · Copper-Drum Roasted Beans", spec: "212°C · 11:20 ROAST", bar: "STAGE 01 OF 04 · COPPER ROAST" },
+      { title: "02 · Precision Grind & Brass Tamp", spec: "18.0g DOSE · 250 µm", bar: "STAGE 02 OF 04 · BRASS TAMP" },
+      { title: "03 · 9-Bar Velvet Extraction", spec: "9.0 BAR · 93°C · 28s", bar: "STAGE 03 OF 04 · 9-BAR PULL" },
+      { title: "04 · Finished Reserve Craft Cup", spec: "VELVET MICROFOAM · SERVED", bar: "STAGE 04 OF 04 · READY TO SIP" }
+    ];
+    let activeStage = 0;
+
+    function setCinemaStage(idx) {
+      if (idx === activeStage && cFrames[idx].classList.contains("active")) return;
+      activeStage = idx;
+      cFrames.forEach((f, i) => f.classList.toggle("active", i === idx));
+      cSteps.forEach((s, i) => s.classList.toggle("active", i === idx));
+      document.getElementById("hud-stage").textContent = STAGE_META[idx].title;
+      document.getElementById("hud-spec").textContent = STAGE_META[idx].spec;
+      document.getElementById("c-bar-text").textContent = STAGE_META[idx].bar;
+    }
+
+    cSteps.forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        setCinemaStage(idx);
+        const pct = Math.round(((idx + 1) / 4) * 100);
+        document.getElementById("c-bar-pct").textContent = `${pct}%`;
+        document.getElementById("c-bar-fill").style.width = `${pct}%`;
+      });
+    });
+
+    let curX = window.innerWidth * 0.84, curY = 170, curRot = -14;
+    function tickScroll() {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      const w = window.innerWidth;
+      const targetX = w * 0.86 - Math.sin(p * Math.PI * 2.2) * (w * 0.04);
+      const targetY = 128 + (window.innerHeight - 280) * (0.16 + 0.65 * Math.sin(p * Math.PI));
+      const targetRot = -14 + p * 360;
+      curX += (targetX - curX) * 0.14;
+      curY += (targetY - curY) * 0.14;
+      curRot += (targetRot - curRot) * 0.14;
+      bean.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) rotate(${curRot.toFixed(1)}deg)`;
+
+      // Scrub 4-stage Bean-to-Coffee cinema strictly by scroll position through #ch-cinema
+      if (w > 960 && cinemaSec) {
+        const rect = cinemaSec.getBoundingClientRect();
+        const scrollable = Math.max(1, cinemaSec.offsetHeight - window.innerHeight);
+        if (rect.top <= 90 && rect.bottom >= window.innerHeight - 40) {
+          const prog = Math.min(1, Math.max(0, (-rect.top) / scrollable));
+          const idx = Math.min(3, Math.floor(prog * 4));
+          setCinemaStage(idx);
+          const pct = Math.max(8, Math.round(prog * 100));
+          document.getElementById("c-bar-pct").textContent = `${pct}%`;
+          document.getElementById("c-bar-fill").style.width = `${pct}%`;
+        }
+      }
+      requestAnimationFrame(tickScroll);
+    }
+    if (isShot) {
+      bean.style.transform = `translate3d(${window.innerWidth * 0.85}px, 165px, 0) rotate(-14deg)`;
+    } else {
+      requestAnimationFrame(tickScroll);
+    }
+
+    // 2. Menu Category Filter
+    document.querySelectorAll(".m-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".m-filter").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        document.querySelectorAll(".m-card").forEach(card => {
+          card.classList.toggle("hidden", cat !== "all" && card.dataset.cat !== cat);
+        });
+      });
+    });
+
+    // 3. Interactive Tasting Tray Cart
+    const tray = {};
+    const drawer = document.getElementById("tray-drawer");
+    const backdrop = document.getElementById("drawer-bg");
+    function openTray() { drawer.classList.add("open"); backdrop.classList.add("open"); }
+    function closeTray() { drawer.classList.remove("open"); backdrop.classList.remove("open"); }
+    document.getElementById("open-tray").addEventListener("click", openTray);
+    document.getElementById("close-tray").addEventListener("click", closeTray);
+    backdrop.addEventListener("click", closeTray);
+
+    function renderTray() {
+      const itemsEl = document.getElementById("tray-items");
+      const entries = Object.values(tray);
+      const count = entries.reduce((s, it) => s + it.qty, 0);
+      const total = entries.reduce((s, it) => s + it.qty * it.price, 0);
+      document.getElementById("tray-count").textContent = count;
+      document.getElementById("tray-total").textContent = `₹${total}`;
+      if (!entries.length) {
+        itemsEl.innerHTML = `<p style="color:var(--muted); font-size:14px;">Your tray is empty. Add any Reserve beverage or pastry from the menu.</p>`;
+        return;
+      }
+      itemsEl.innerHTML = entries.map(it => `
+        <div class="tray-row">
+          <div><strong>${it.name}</strong><span>₹${it.price} × ${it.qty}</span></div>
+          <div class="qty-ctrl">
+            <button onclick="chgQty('${it.name}', -1)">−</button>
+            <span class="mono tnum">${it.qty}</span>
+            <button onclick="chgQty('${it.name}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    window.chgQty = (name, delta) => {
+      if (!tray[name]) return;
+      tray[name].qty += delta;
+      if (tray[name].qty <= 0) delete tray[name];
+      renderTray();
+    };
+    document.querySelectorAll(".add-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const name = btn.dataset.name, price = parseInt(btn.dataset.price, 10);
+        if (!tray[name]) tray[name] = { name, price, qty: 0 };
+        tray[name].qty += 1;
+        renderTray();
+        btn.textContent = "✓ Added";
+        setTimeout(() => { btn.textContent = "+ Add to Tray"; }, 900);
+      });
+    });
+    const ORDER_EMAIL = "Kgrm.shankar69@gmail.com";
+
+    async function dispatchOrderEmail(subject, payload, plainBody) {
+      const mailtoHref = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
+      if (location.protocol.startsWith("http")) {
+        try {
+          const res = await fetch(`https://formsubmit.co/ajax/${ORDER_EMAIL}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ _subject: subject, _template: "table", ...payload })
+          });
+          if (res.ok) return { mode: "sent", mailtoHref };
+        } catch (_) {}
+      }
+      window.location.href = mailtoHref;
+      return { mode: "mailto", mailtoHref };
+    }
+
+    const qrModal = document.getElementById("qr-modal");
+    const qrScanStage = document.getElementById("qr-stage-scan");
+    const qrDoneStage = document.getElementById("qr-stage-done");
+    let pendingOrder = null;
+
+    function showOrderPlacedScreen(orderId, customer, total, itemSummary) {
+      qrModal.classList.add("open");
+      qrScanStage.style.display = "none";
+      qrDoneStage.style.display = "block";
+      document.getElementById("done-sub").innerHTML =
+        `Thank you, <strong>${customer}</strong>! Your Reserve order has been placed and dispatched to <strong>${ORDER_EMAIL}</strong>.`;
+      document.getElementById("done-meta").innerHTML =
+        `ORDER #${orderId} · TOTAL ${total}<br/>${itemSummary || "PREPARING AT COPPER CASK BAR (~6 MINS)"}`;
+    }
+
+    // Direct QR-scan landing handler: scanning the QR with any phone opens this URL and immediately shows "Order Placed!"
+    const urlP = new URLSearchParams(location.search);
+    if (urlP.get("order_placed") === "1") {
+      showOrderPlacedScreen(
+        urlP.get("id") || "VR-2026",
+        urlP.get("name") || "Reserve Guest",
+        urlP.get("total") || "Confirmed",
+        urlP.get("items") || "PREPARING AT COPPER CASK BAR (~6 MINS)"
+      );
+    }
+
+    function closeQrModal() {
+      qrModal.classList.remove("open");
+      if (urlP.get("order_placed") === "1") {
+        history.replaceState({}, "", location.pathname);
+      }
+    }
+    document.getElementById("qr-close").addEventListener("click", closeQrModal);
+    document.getElementById("qr-done-close").addEventListener("click", closeQrModal);
+    document.getElementById("qr-done-ok").addEventListener("click", closeQrModal);
+
+    document.getElementById("place-order").addEventListener("click", () => {
+      const entries = Object.values(tray);
+      const count = entries.reduce((s, it) => s + it.qty, 0);
+      const total = entries.reduce((s, it) => s + it.qty * it.price, 0);
+      const msgEl = document.getElementById("order-msg");
+      if (!count) {
+        msgEl.textContent = "Add at least one item from the menu first.";
+        return;
+      }
+      const customer = (document.getElementById("cust-name").value || "Reserve Guest").trim();
+      const phone = (document.getElementById("cust-phone").value || "Not provided").trim();
+      const orderId = "VR-" + Math.floor(1000 + Math.random() * 9000);
+      const itemLines = entries.map(it => `${it.qty}x ${it.name} (₹${it.price * it.qty})`).join("\n");
+      const shortItems = entries.map(it => `${it.qty}x ${it.name}`).join(", ");
+      const baseUrl = location.protocol.startsWith("http")
+        ? `${location.origin}${location.pathname}`
+        : "https://verdant-reserve-roastery.vercel.app/";
+      const scanUrl = `${baseUrl}?order_placed=1&id=${encodeURIComponent(orderId)}&name=${encodeURIComponent(customer)}&total=${encodeURIComponent("₹" + total)}&items=${encodeURIComponent(shortItems)}`;
+
+      pendingOrder = { orderId, customer, phone, total, itemLines, shortItems };
+      document.getElementById("qr-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&color=1E3932&data=${encodeURIComponent(scanUrl)}`;
+      document.getElementById("qr-summary").textContent = `ORDER #${orderId} · ${count} ITEM(S) · ₹${total}`;
+      closeTray();
+      qrScanStage.style.display = "block";
+      qrDoneStage.style.display = "none";
+      qrModal.classList.add("open");
+    });
+
+    document.getElementById("qr-confirm-btn").addEventListener("click", async () => {
+      if (!pendingOrder) return;
+      const { orderId, customer, phone, total, itemLines, shortItems } = pendingOrder;
+      const subject = `Verdant Reserve Order #${orderId} — ${customer} (₹${total})`;
+      const plainBody = `New Verdant Reserve Order (#${orderId})\n\nCustomer: ${customer}\nPhone: ${phone}\n\nItems:\n${itemLines}\n\nTotal: ₹${total}`;
+      showOrderPlacedScreen(orderId, customer, `₹${total}`, shortItems);
+      Object.keys(tray).forEach(k => delete tray[k]);
+      renderTray();
+      await dispatchOrderEmail(subject, { OrderID: orderId, Customer: customer, Phone: phone, Items: itemLines, Total: `₹${total}` }, plainBody);
+    });
+
+    // 7. ROAST — AI Barista Chatbot Logic
+    const chatWin = document.getElementById("chat-win");
+    const chatBody = document.getElementById("chat-body");
+    const chatInput = document.getElementById("chat-input");
+    document.getElementById("chat-fab").addEventListener("click", () => chatWin.classList.toggle("open"));
+    document.getElementById("chat-close").addEventListener("click", () => chatWin.classList.remove("open"));
+
+    function addChatMsg(text, who) {
+      const div = document.createElement("div");
+      div.className = `msg ${who}`;
+      div.innerHTML = text;
+      chatBody.appendChild(div);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function replyBarista(q) {
+      const s = q.toLowerCase();
+      if (s.includes("strong") || s.includes("espresso") || s.includes("caffeine")) {
+        return "For maximum intensity, try our <strong>9-Bar Single-Origin Espresso (₹260)</strong> pulled at 93°C for 28 seconds — or the <strong>Cascading Nitro Cold Brew (₹380)</strong> steeped 20 hours for smooth, high-caffeine energy.";
+      }
+      if (s.includes("cold") || s.includes("iced") || s.includes("matcha")) {
+        return "Our two signature cold pours are the <strong>Cascading Nitro Cold Brew (₹380)</strong> and the layered <strong>Iced Matcha Espresso Fusion (₹410)</strong> with Uji ceremonial matcha and barista oat milk.";
+      }
+      if (s.includes("pastry") || s.includes("food") || s.includes("dessert") || s.includes("cake") || s.includes("sweet")) {
+        return "Pair your cup with our hourly-baked <strong>Pistachio Cardamom Croissant (₹290)</strong> or the <strong>Reserve Espresso Tiramisu (₹360)</strong> soaked in fresh Sumatra 9-bar espresso.";
+      }
+      if (s.includes("contact") || s.includes("email") || s.includes("phone") || s.includes("hour") || s.includes("open")) {
+        return "We're open daily <strong>07:00 AM – 10:30 PM</strong>. Call <strong>+91 98765 43210</strong> or email orders to <strong>Kgrm.shankar69@gmail.com</strong>.";
+      }
+      if (s.includes("order") || s.includes("qr") || s.includes("cart") || s.includes("buy")) {
+        return "Tap <strong>+ Add to Tray</strong> on any menu item, open your <strong>Tray</strong> in the top-right bar, and hit <strong>Proceed to QR Checkout</strong> — scan the QR with your phone to see your instant <em>Order Placed</em> receipt!";
+      }
+      return "Great choice! Our house favorite is the <strong>Reserve Velvet Flat White (₹340)</strong> paired with a <strong>Pistachio Cardamom Croissant (₹290)</strong>. Scroll to the Reserve Menu to add them to your Tray!";
+    }
+
+    function sendChat(text) {
+      const q = (text || chatInput.value).trim();
+      if (!q) return;
+      addChatMsg(q, "user");
+      chatInput.value = "";
+      setTimeout(() => addChatMsg(replyBarista(q), "bot"), 320);
+    }
+    document.getElementById("chat-send").addEventListener("click", () => sendChat());
+    chatInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sendChat(); });
+    document.querySelectorAll(".chat-chip").forEach(ch => {
+      ch.addEventListener("click", () => sendChat(ch.dataset.q));
+    });
+
+    // 4. 9-Bar Extraction Dial-In
+    let grind = "calibrated", ratio = "espresso";
+    function updateExtract() {
+      const bar = grind === "fine" ? "9.4 BAR" : grind === "coarse" ? "7.8 BAR" : "9.0 BAR";
+      const sec = (grind === "fine" ? 33 : grind === "coarse" ? 21 : 28) + (ratio === "ristretto" ? -4 : ratio === "lungo" ? 5 : 0);
+      const yld = ratio === "ristretto" ? "27g" : ratio === "lungo" ? "50g" : "36g";
+      const tds = ratio === "ristretto" ? "11.6%" : ratio === "lungo" ? "7.1%" : "9.4%";
+      document.getElementById("ex-bar").textContent = bar;
+      document.getElementById("ex-sec").textContent = `${sec}s`;
+      document.getElementById("ex-yield").textContent = yld;
+      document.getElementById("ex-tds").textContent = tds;
+      document.getElementById("extract-note").innerHTML =
+        `<strong>Live Pull Telemetry (${bar} · ${sec}s):</strong> ${yld} yield at ${tds} dissolved solids — calibrated for ${ratio} body and clarity.`;
+    }
+    document.querySelectorAll(".seg-row").forEach(row => {
+      row.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          row.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          if (row.dataset.group === "grind") grind = btn.dataset.val;
+          else ratio = btn.dataset.val;
+          updateExtract();
+        });
+      });
+    });
+
+    // 5. Collectible Reserve Coffee Cards + Sensory Radar
+    const CARDS = {
+      yirgacheffe: { lot: "LOT 01 · SENSORY PROFILE", name: "Ethiopia Yirgacheffe", pts: "130,38 206,95 162,163 92,171 58,96", brew: "RECOMMENDED: CHEMEX & 9-BAR ESPRESSO" },
+      huila:       { lot: "LOT 02 · SENSORY PROFILE", name: "Colombia Huila Reserve", pts: "130,52 184,100 176,178 86,176 50,94", brew: "RECOMMENDED: POUR-OVER & FLAT WHITE" },
+      kerinci:     { lot: "LOT 03 · SENSORY PROFILE", name: "Sumatra Kerinci Peak", pts: "130,74 166,108 186,188 70,190 74,104", brew: "RECOMMENDED: SIPHON & RISTRETTO" }
+    };
+    document.querySelectorAll(".c-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".c-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        const d = CARDS[card.dataset.card];
+        document.getElementById("rad-lot").textContent = d.lot;
+        document.getElementById("rad-name").textContent = d.name;
+        document.getElementById("radar-poly").setAttribute("points", d.pts);
+        document.getElementById("rad-brew").textContent = d.brew;
+      });
+    });
+
+    // 6. Table Reservation Pass
+    document.querySelectorAll(".res-pills").forEach(group => {
+      group.querySelectorAll(".r-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          group.querySelectorAll(".r-pill").forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+        });
+      });
+    });
+    document.getElementById("confirm-res").addEventListener("click", async () => {
+      const zone = document.querySelector('[data-res="zone"] .r-pill.active').textContent;
+      const flight = document.querySelector('[data-res="flight"] .r-pill.active').textContent;
+      const time = document.querySelector('[data-res="time"] .r-pill.active').textContent;
+      const pass = document.getElementById("res-pass");
+      const subject = `Verdant Reserve Table Request — ${zone} (${time})`;
+      const body = `New Table Reservation\n\nSeat Zone: ${zone}\nTasting Flight: ${flight}\nTime: ${time}`;
+      const result = await dispatchOrderEmail(subject, { SeatZone: zone, TastingFlight: flight, Time: time }, body);
+      pass.innerHTML = `<strong>✓ Reserve Tasting Pass Confirmed</strong><br/>Seat: <b>${zone}</b> · Flight: <b>${flight}</b> · Time: <b>${time}</b><br/>Sent to: <a href="${result.mailtoHref}" style="color:var(--house);font-weight:700;">${ORDER_EMAIL}</a>`;
+      pass.classList.add("show");
+    });
+  </script>
+</body>
+</html>
